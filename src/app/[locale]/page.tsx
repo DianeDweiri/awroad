@@ -320,11 +320,13 @@ export default function HomePage() {
 
       {/* ══ OPENING CEREMONY ═════════════════════════════ */}
       <section id="opening-ceremony" style={{ padding: '100px 0', borderTop: '1px solid rgba(79,126,255,0.08)' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir="rtl">
+        <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>— حفل الافتتاح —</span>
-            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: 'Cairo, sans-serif' }}>
-              افتتاح المكتب الإقليمي
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+              {isRtl ? '— حفل الافتتاح —' : '— Opening Ceremony —'}
+            </span>
+            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+              {isRtl ? 'افتتاح المكتب الإقليمي' : 'Opening of the Regional Office'}
             </h2>
           </div>
 
@@ -339,11 +341,22 @@ export default function HomePage() {
 
           {/* ceremony text */}
           <div style={{ background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-            <div style={{ fontSize: 14.5, lineHeight: 2.2, color: '#9CA3AF', fontFamily: 'Cairo, sans-serif' }}>
-              <p style={{ marginBottom: 16 }}>انضم المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) رسمياً إلى شبكة مكاتب الفلك من أجل التنمية التابع للاتحاد الفلكي الدولي IAU-Office of Astronomy for Development (OAD)، حيث تم افتتاح المكتب في عمّان، الأردن، في الثاني من كانون أول/ ديسمبر 2015.</p>
-              <p style={{ marginBottom: 16 }}>حضر الافتتاح الأمين العام للاتحاد الفلكي الدولي البروفيسور بييرو بنفينوتي ومدير مكتب الفلك من أجل التنمية (OAD) السيد كيفن جوفندر وممثلين عن المؤسسة المضيفة والعديد من الدول العربية في المنطقة. وقد ألقى الدكتور المهندس عوني محمد الخصاونة، الأمين العام للاتحاد العربي لعلوم الفضاء والفلك، كلمة ترحيب.</p>
-              <p style={{ marginBottom: 16 }}>كما ألقى البروفيسور حميد النعيمي، رئيس الاتحاد العربي لعلوم الفضاء والفلك ومستشار جامعة الشارقة، كلمة الاتحاد، وألقى البروفيسور ضياء الدين عرفة، رئيس جامعة آل البيت، كلمة الافتتاح.</p>
-              <p style={{ marginBottom: 0 }}>ويستضيف الاتحاد العربي لعلوم الفضاء والفلك المكتب الإقليمي لتنمية الفلك في المنطقة العربية ومركز خبراء اللغة العربية الذي يقع حالياً في عمان، الأردن. ويقع مقره الآن في المركز الإقليمي لتدريس علوم وتكنولوجيا الفضاء التابع لمكتب الأمم المتحدة لشؤون الفضاء الخارجي (UNOOSA).</p>
+            <div style={{ fontSize: 14.5, lineHeight: 2.2, color: '#9CA3AF', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+              {isRtl ? (
+                <>
+                  <p style={{ marginBottom: 16 }}>انضم المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) رسمياً إلى شبكة مكاتب الفلك من أجل التنمية التابع للاتحاد الفلكي الدولي IAU-Office of Astronomy for Development (OAD)، حيث تم افتتاح المكتب في عمّان، الأردن، في الثاني من كانون أول/ ديسمبر 2015.</p>
+                  <p style={{ marginBottom: 16 }}>حضر الافتتاح الأمين العام للاتحاد الفلكي الدولي البروفيسور بييرو بنفينوتي ومدير مكتب الفلك من أجل التنمية (OAD) السيد كيفن جوفندر وممثلين عن المؤسسة المضيفة والعديد من الدول العربية في المنطقة. وقد ألقى الدكتور المهندس عوني محمد الخصاونة، الأمين العام للاتحاد العربي لعلوم الفضاء والفلك، كلمة ترحيب.</p>
+                  <p style={{ marginBottom: 16 }}>كما ألقى البروفيسور حميد النعيمي، رئيس الاتحاد العربي لعلوم الفضاء والفلك ومستشار جامعة الشارقة، كلمة الاتحاد، وألقى البروفيسور ضياء الدين عرفة، رئيس جامعة آل البيت، كلمة الافتتاح.</p>
+                  <p style={{ marginBottom: 0 }}>ويستضيف الاتحاد العربي لعلوم الفضاء والفلك المكتب الإقليمي لتنمية الفلك في المنطقة العربية ومركز خبراء اللغة العربية الذي يقع حالياً في عمان، الأردن. ويقع مقره الآن في المركز الإقليمي لتدريس علوم وتكنولوجيا الفضاء التابع لمكتب الأمم المتحدة لشؤون الفضاء الخارجي (UNOOSA).</p>
+                </>
+              ) : (
+                <>
+                  <p style={{ marginBottom: 16 }}>The Arab Regional Office of Astronomy for Development (Arab-ROAD) officially joined the network of the IAU Office of Astronomy for Development (OAD), with the office inaugurated in Amman, Jordan, on 2 December 2015.</p>
+                  <p style={{ marginBottom: 16 }}>The inauguration was attended by the IAU Secretary General Professor Piero Benvenuti, the Director of the OAD Mr. Kevin Govender, and representatives from the host institution and several Arab countries in the region. Dr. Awni Mohammad Al-Khasawneh, Secretary General of the Arab Union for Astronomy and Space Sciences, delivered a welcome address.</p>
+                  <p style={{ marginBottom: 16 }}>Professor Hamid Al-Naimiy, President of the Arab Union for Astronomy and Space Sciences and advisor to the University of Sharjah, delivered the Union's address, and Professor Dia Al-Din Arafa, President of Al al-Bayt University, delivered the opening speech.</p>
+                  <p style={{ marginBottom: 0 }}>The Arab Union for Astronomy and Space Sciences hosts the Arab Regional Office of Astronomy for Development and the Arabic Language Expertise Centre, currently located in Amman, Jordan. It is now housed at the Regional Centre for Space Science and Technology Education affiliated with the United Nations Office for Outer Space Affairs (UNOOSA).</p>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -351,23 +364,51 @@ export default function HomePage() {
 
       {/* ══ AW-ROAD ROLE ════════════════════════════════ */}
       <section id="awroad-role" style={{ padding: '100px 0', borderTop: '1px solid rgba(79,126,255,0.08)' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir="rtl">
+        <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>— دور المكتب —</span>
-            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: 'Cairo, sans-serif' }}>
-              دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+              {isRtl ? '— دور المكتب —' : '— Our Role —'}
+            </span>
+            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+              {isRtl ? 'دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية' : 'Role of the Arab Regional Office of Astronomy for Development'}
             </h2>
-            <p style={{ marginTop: 16, fontSize: 14.5, color: '#6B7A9F', lineHeight: 2, fontFamily: 'Cairo, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
-              يشبه دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) إلى حد كبير دور OAD، لذا فإن دور المكتب في الأساس هو التنسيق الاستراتيجي.
+            <p style={{ marginTop: 16, fontSize: 14.5, color: '#6B7A9F', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
+              {isRtl
+                ? 'يشبه دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) إلى حد كبير دور OAD، لذا فإن دور المكتب في الأساس هو التنسيق الاستراتيجي.'
+                : 'The role of the Arab Regional Office of Astronomy for Development (Arab-ROAD) closely mirrors that of the OAD — fundamentally focused on strategic coordination.'}
             </p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: 20 }}>
             {[
-              { icon: '📋', title: 'المساعدة في تنفيذ الخطة الإستراتيجية للاتحاد الفلكي الدولي', body: 'تم إنشاء AW-ROAD للمساعدة في تنفيذ الخطة الإستراتيجية للاتحاد الفلكي الدولي، وهي وثيقة حية توفر إرشادات واسعة من حيث تحقيق الفوائد التنموية من علم الفلك.' },
-              { icon: '🧭', title: 'المشورة الاستراتيجية', body: 'يقدم AW-ROAD، مسترشداً بالخطة الإستراتيجية IAU ونظرة عالمية لأنشطة التنمية، المشورة الاستراتيجية عند الحاجة إلى الأفراد والمنظمات في المنطقة العربية المنخرطين في أنشطة مماثلة.' },
-              { icon: '🤝', title: 'التنسيق والتيسير', body: 'ينسق AW-ROAD ويسهل الأنشطة الإقليمية بما يتماشى مع مهمته. إن مثل هذه الجهود لا تعني القيام بأنشطة على أرض الواقع، بل هي تحديد مصادر للشركاء أو المتطوعين وتزويدهم بالاتصالات والمساعدة والتوجيهات اللازمة لتنفيذ المشروع.' },
-              { icon: '💰', title: 'التمويل والبنية التحتية', body: 'يسعى AW-ROAD إلى الحصول على الأموال و/أو البنية التحتية أو المساعدة في الحصول عليها كما هو مطلوب من قبل نفسه وشركائه.' },
+              {
+                icon: '📋',
+                title_en: 'Implementing the IAU Strategic Plan',
+                title_ar: 'المساعدة في تنفيذ الخطة الإستراتيجية للاتحاد الفلكي الدولي',
+                body_en: 'AW-ROAD was established to help implement the IAU Strategic Plan — a living document providing broad guidance on achieving the developmental benefits of astronomy.',
+                body_ar: 'تم إنشاء AW-ROAD للمساعدة في تنفيذ الخطة الإستراتيجية للاتحاد الفلكي الدولي، وهي وثيقة حية توفر إرشادات واسعة من حيث تحقيق الفوائد التنموية من علم الفلك.',
+              },
+              {
+                icon: '🧭',
+                title_en: 'Strategic Advice',
+                title_ar: 'المشورة الاستراتيجية',
+                body_en: 'Guided by the IAU Strategic Plan and a global view of development activities, AW-ROAD provides strategic advice to individuals and organizations in the Arab region engaged in similar activities.',
+                body_ar: 'يقدم AW-ROAD، مسترشداً بالخطة الإستراتيجية IAU ونظرة عالمية لأنشطة التنمية، المشورة الاستراتيجية عند الحاجة إلى الأفراد والمنظمات في المنطقة العربية المنخرطين في أنشطة مماثلة.',
+              },
+              {
+                icon: '🤝',
+                title_en: 'Coordination & Facilitation',
+                title_ar: 'التنسيق والتيسير',
+                body_en: 'AW-ROAD coordinates and facilitates regional activities in line with its mission — not by conducting ground activities directly, but by identifying partners or volunteers and providing them with the connections, assistance, and guidance needed to implement projects.',
+                body_ar: 'ينسق AW-ROAD ويسهل الأنشطة الإقليمية بما يتماشى مع مهمته. إن مثل هذه الجهود لا تعني القيام بأنشطة على أرض الواقع، بل هي تحديد مصادر للشركاء أو المتطوعين وتزويدهم بالاتصالات والمساعدة والتوجيهات اللازمة لتنفيذ المشروع.',
+              },
+              {
+                icon: '💰',
+                title_en: 'Funding & Infrastructure',
+                title_ar: 'التمويل والبنية التحتية',
+                body_en: 'AW-ROAD seeks to obtain or assist in obtaining funding and/or infrastructure as required by itself and its partners.',
+                body_ar: 'يسعى AW-ROAD إلى الحصول على الأموال و/أو البنية التحتية أو المساعدة في الحصول عليها كما هو مطلوب من قبل نفسه وشركائه.',
+              },
             ].map((item, i) => (
               <div key={i} style={{
                 background: 'rgba(13,17,32,0.6)',
@@ -376,6 +417,7 @@ export default function HomePage() {
                 padding: '28px 28px',
                 backdropFilter: 'blur(12px)',
                 transition: 'all 0.25s ease',
+                textAlign: isRtl ? 'right' : 'left',
               }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLElement).style.border = '1px solid rgba(79,126,255,0.35)';
@@ -387,8 +429,12 @@ export default function HomePage() {
                 }}
               >
                 <div style={{ fontSize: 28, marginBottom: 14 }}>{item.icon}</div>
-                <h3 style={{ fontSize: 15, fontWeight: 700, color: '#A78BFA', marginBottom: 10, fontFamily: 'Cairo, sans-serif', lineHeight: 1.6 }}>{item.title}</h3>
-                <p style={{ fontSize: 13.5, color: '#6B7A9F', lineHeight: 2, fontFamily: 'Cairo, sans-serif' }}>{item.body}</p>
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: '#A78BFA', marginBottom: 10, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.6 }}>
+                  {isRtl ? item.title_ar : item.title_en}
+                </h3>
+                <p style={{ fontSize: 13.5, color: '#6B7A9F', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                  {isRtl ? item.body_ar : item.body_en}
+                </p>
               </div>
             ))}
           </div>
