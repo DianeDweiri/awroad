@@ -184,27 +184,27 @@ export default function SteeringCommitteePage() {
   const ff = isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif';
 
   return (
-    <main style={{ background: '#06080F', minHeight: '100vh', color: '#EEF0F8', fontFamily: ff }} dir={isRtl ? 'rtl' : 'ltr'}>
+    <main style={{ background: '#FAFAF7', minHeight: '100vh', color: '#1B2458', fontFamily: ff }} dir={isRtl ? 'rtl' : 'ltr'}>
 
       {/* ── Hero ── */}
       <section style={{ position: 'relative', padding: '110px 28px 70px', textAlign: 'center', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79,126,255,0.13) 0%, transparent 70%)', zIndex: 0 }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(27,36,88,0.06) 0%, transparent 70%)', zIndex: 0 }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 700, margin: '0 auto' }}>
-          <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+          <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
             {isRtl ? '— اللجنة التوجيهية —' : '— Steering Committee —'}
           </span>
           <h1 style={{
             marginTop: 16,
             fontSize: 'clamp(28px, 5vw, 50px)',
             fontWeight: 800,
-            background: 'linear-gradient(135deg, #fff 0%, #A78BFA 60%, #4F7EFF 100%)',
+            background: 'linear-gradient(135deg, #1B2458 0%, #2D3A8C 60%, #B8943A 100%)',
             WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-            filter: 'drop-shadow(0 0 24px rgba(167,139,250,0.35))',
+            filter: 'drop-shadow(0 0 24px rgba(45,58,140,0.35))',
             fontFamily: ff,
           }}>
             {isRtl ? 'اللجنة التوجيهية' : 'Steering Committee'}
           </h1>
-          <p style={{ marginTop: 16, fontSize: 15, color: '#6B7A9F', lineHeight: 1.8, fontFamily: ff }}>
+          <p style={{ marginTop: 16, fontSize: 15, color: '#5A6490', lineHeight: 1.8, fontFamily: ff }}>
             {isRtl
               ? 'تضم اللجنة التوجيهية لـ AW-ROAD نخبة من علماء الفلك والمتخصصين من مختلف أنحاء العالم العربي والمجتمع الفلكي الدولي.'
               : 'The AW-ROAD Steering Committee brings together distinguished astronomers and specialists from across the Arab world and the international astronomical community.'}
@@ -221,11 +221,11 @@ export default function SteeringCommitteePage() {
               <div
                 key={i}
                 style={{
-                  background: 'rgba(13,17,32,0.7)',
-                  border: '1px solid rgba(79,126,255,0.12)',
+                  background: 'rgba(255,255,255,0.8)',
+                  border: '1px solid rgba(27,36,88,0.1)',
                   borderRadius: 18,
                   padding: '28px 24px',
-                  backdropFilter: 'blur(16px)',
+                  backdropFilter: 'blur(20px)',
                   transition: 'all 0.25s ease',
                   display: 'flex',
                   flexDirection: 'column',
@@ -233,13 +233,13 @@ export default function SteeringCommitteePage() {
                 }}
                 onMouseEnter={e => {
                   const el = e.currentTarget as HTMLElement;
-                  el.style.border = '1px solid rgba(79,126,255,0.35)';
-                  el.style.boxShadow = '0 0 36px rgba(79,126,255,0.12)';
+                  el.style.border = '1px solid rgba(27,36,88,0.35)';
+                  el.style.boxShadow = '0 0 36px rgba(27,36,88,0.12)';
                   el.style.transform = 'translateY(-4px)';
                 }}
                 onMouseLeave={e => {
                   const el = e.currentTarget as HTMLElement;
-                  el.style.border = '1px solid rgba(79,126,255,0.12)';
+                  el.style.border = '1px solid rgba(27,36,88,0.12)';
                   el.style.boxShadow = 'none';
                   el.style.transform = 'translateY(0)';
                 }}
@@ -249,30 +249,30 @@ export default function SteeringCommitteePage() {
                   <div style={{
                     width: 72, height: 72, borderRadius: '50%', flexShrink: 0,
                     overflow: 'hidden',
-                    border: '2px solid rgba(79,126,255,0.3)',
-                    boxShadow: '0 0 20px rgba(79,126,255,0.2)',
+                    border: '2px solid rgba(27,36,88,0.15)',
+                    boxShadow: '0 4px 16px rgba(27,36,88,0.1)',
                   }}>
                     <Image src={m.img} alt={data.name} width={72} height={72} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: 14.5, color: '#EEF0F8', lineHeight: 1.4, fontFamily: ff }}>{data.name}</div>
-                    <div style={{ fontSize: 12, color: '#A78BFA', marginTop: 4, lineHeight: 1.4, fontFamily: ff }}>{data.role}</div>
+                    <div style={{ fontWeight: 700, fontSize: 14.5, color: '#1B2458', lineHeight: 1.4, fontFamily: ff }}>{data.name}</div>
+                    <div style={{ fontSize: 12, color: '#2D3A8C', marginTop: 4, lineHeight: 1.4, fontFamily: ff }}>{data.role}</div>
                   </div>
                 </div>
 
                 {/* Bio */}
-                <p style={{ fontSize: 13, color: '#6B7A9F', lineHeight: 1.9, margin: 0, fontFamily: ff }}>{data.bio}</p>
+                <p style={{ fontSize: 13, color: '#5A6490', lineHeight: 1.9, margin: 0, fontFamily: ff }}>{data.bio}</p>
 
                 {/* Contact */}
                 {(data.phone || data.email) && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, borderTop: '1px solid rgba(79,126,255,0.08)', paddingTop: 14 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, borderTop: '1px solid rgba(27,36,88,0.08)', paddingTop: 14 }}>
                     {data.phone && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#6B7A9F', fontFamily: ff }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#5A6490', fontFamily: ff }}>
                         <span>📞</span> {data.phone}
                       </div>
                     )}
                     {data.email && (
-                      <a href={`mailto:${data.email}`} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#4F7EFF', textDecoration: 'none', fontFamily: ff }}>
+                      <a href={`mailto:${data.email}`} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#2D3A8C', textDecoration: 'none', fontFamily: ff }}>
                         <span>✉️</span> {data.email}
                       </a>
                     )}
@@ -287,27 +287,27 @@ export default function SteeringCommitteePage() {
       {/* ── Institutions ── */}
       <section style={{ maxWidth: 1100, margin: '0 auto', padding: '0 28px 120px' }}>
         <div style={{
-          background: 'rgba(13,17,32,0.7)',
-          border: '1px solid rgba(79,126,255,0.12)',
+          background: 'rgba(255,255,255,0.8)',
+          border: '1px solid rgba(27,36,88,0.1)',
           borderRadius: 20,
           padding: '48px 48px',
-          backdropFilter: 'blur(16px)',
+          backdropFilter: 'blur(20px)',
         }}>
           <div style={{ marginBottom: 32, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
               {isRtl ? '— المؤسسات المشاركة —' : '— Institutions Involved —'}
             </span>
             <h2 style={{
               marginTop: 14,
               fontSize: 'clamp(22px, 3vw, 34px)',
               fontWeight: 800,
-              background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)',
+              background: 'linear-gradient(135deg, #1B2458 0%, #2D3A8C 100%)',
               WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
               fontFamily: ff,
             }}>
               {isRtl ? 'المؤسسات المشاركة' : 'Institutions Involved'}
             </h2>
-            <p style={{ marginTop: 12, fontSize: 14, color: '#6B7A9F', lineHeight: 1.8, fontFamily: ff }}>
+            <p style={{ marginTop: 12, fontSize: 14, color: '#5A6490', lineHeight: 1.8, fontFamily: ff }}>
               {isRtl
                 ? 'تشارك المؤسسات الأردنية التالية في إدارة وتشغيل AW-ROAD:'
                 : 'The following Jordanian institutions are involved in the administration and operation of the AW-ROAD:'}
@@ -326,11 +326,7 @@ export default function SteeringCommitteePage() {
                 en: 'The Regional Centre for Space Science and Technology Education for Western Asia (RCSSTE-WE)',
                 ar: 'المركز الإقليمي لتعليم علوم وتكنولوجيا الفضاء لغرب آسيا (RCSSTE-WE)',
               },
-              {
-                num: '03',
-                en: 'The Jordanian Astronomical Society (JAS)',
-                ar: 'الجمعية الفلكية الأردنية (JAS)',
-              },
+
             ].map((item, i) => (
               <div
                 key={i}
@@ -340,34 +336,34 @@ export default function SteeringCommitteePage() {
                   gap: 20,
                   padding: '20px 24px',
                   borderRadius: 14,
-                  border: '1px solid rgba(79,126,255,0.1)',
-                  background: 'rgba(79,126,255,0.04)',
+                  border: '1px solid rgba(27,36,88,0.08)',
+                  background: 'rgba(27,36,88,0.03)',
                   transition: 'all 0.25s ease',
                   cursor: 'default',
                 }}
                 onMouseEnter={e => {
                   const el = e.currentTarget as HTMLElement;
-                  el.style.border = '1px solid rgba(79,126,255,0.3)';
-                  el.style.background = 'rgba(79,126,255,0.08)';
-                  el.style.boxShadow = '0 0 24px rgba(79,126,255,0.1)';
+                  el.style.border = '1px solid rgba(27,36,88,0.3)';
+                  el.style.background = 'rgba(27,36,88,0.08)';
+                  el.style.boxShadow = '0 0 24px rgba(27,36,88,0.1)';
                 }}
                 onMouseLeave={e => {
                   const el = e.currentTarget as HTMLElement;
-                  el.style.border = '1px solid rgba(79,126,255,0.1)';
-                  el.style.background = 'rgba(79,126,255,0.04)';
+                  el.style.border = '1px solid rgba(27,36,88,0.1)';
+                  el.style.background = 'rgba(27,36,88,0.04)';
                   el.style.boxShadow = 'none';
                 }}
               >
                 <span style={{
                   fontSize: 22,
                   fontWeight: 800,
-                  background: 'linear-gradient(135deg, #4F7EFF, #A78BFA)',
+                  background: 'linear-gradient(135deg, #1B2458, #2D3A8C)',
                   WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
                   flexShrink: 0,
-                  filter: 'drop-shadow(0 0 8px rgba(79,126,255,0.5))',
+                  filter: 'drop-shadow(0 0 8px rgba(27,36,88,0.5))',
                   fontFamily: 'Inter, sans-serif',
                 }}>{item.num}</span>
-                <span style={{ fontSize: 14.5, color: '#C8D0E8', lineHeight: 1.6, fontFamily: ff }}>
+                <span style={{ fontSize: 14.5, color: '#1B2458', lineHeight: 1.6, fontFamily: ff }}>
                   {isRtl ? item.ar : item.en}
                 </span>
               </div>

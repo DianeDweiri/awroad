@@ -64,7 +64,7 @@ export default function HomePage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -80,7 +80,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main style={{ background: '#06080F', color: '#EEF0F8', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+    <main style={{ background: '#FAFAF7', color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
 
       {/* ══ HERO ══════════════════════════════════════════ */}
       <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }} dir={isRtl ? 'rtl' : 'ltr'}>
@@ -91,7 +91,7 @@ export default function HomePage() {
         {/* deep radial glow behind text */}
         <div style={{
           position: 'absolute', inset: 0, zIndex: 1,
-          background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(79,126,255,0.13) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(27,36,88,0.07) 0%, transparent 70%)',
         }} />
 
         {/* content */}
@@ -103,11 +103,11 @@ export default function HomePage() {
             marginBottom: 28,
             padding: '6px 18px',
             borderRadius: 999,
-            border: '1px solid rgba(200,168,75,0.35)',
-            background: 'rgba(200,168,75,0.07)',
+            border: '1px solid rgba(184,148,58,0.4)',
+            background: 'rgba(184,148,58,0.06)',
             fontSize: 12.5,
             letterSpacing: '0.1em',
-            color: '#C8A84B',
+            color: '#B8943A',
             textTransform: 'uppercase',
           }}>{tx.eyebrow}</div>
 
@@ -117,28 +117,28 @@ export default function HomePage() {
               display: 'block',
               fontSize: 'clamp(42px, 7vw, 82px)',
               fontWeight: 800,
-              background: 'linear-gradient(135deg, #ffffff 0%, #A78BFA 55%, #4F7EFF 100%)',
+              background: 'linear-gradient(135deg, #1B2458 0%, #2D3A8C 60%, #B8943A 100%)',
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
               color: 'transparent',
-              filter: 'drop-shadow(0 0 30px rgba(167,139,250,0.4))',
+              filter: 'none',
             }}>{tx.title1}</span>
             <span style={{
               display: 'block',
               fontSize: 'clamp(42px, 7vw, 82px)',
               fontWeight: 800,
-              background: 'linear-gradient(135deg, #4F7EFF 0%, #A78BFA 100%)',
+              background: 'linear-gradient(135deg, #2D3A8C 0%, #1B2458 100%)',
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
               color: 'transparent',
-              filter: 'drop-shadow(0 0 30px rgba(79,126,255,0.4))',
+              filter: 'none',
             }}>{tx.title2}</span>
           </h1>
 
           {/* subtitle */}
           <p style={{
             fontSize: 'clamp(15px, 2vw, 18px)',
-            color: '#8892B0',
+            color: '#5A6490',
             lineHeight: 1.75,
             marginBottom: 40,
             maxWidth: 600,
@@ -153,9 +153,9 @@ export default function HomePage() {
               fontWeight: 700,
               fontSize: 14.5,
               textDecoration: 'none',
-              background: 'linear-gradient(135deg, #4F7EFF, #A78BFA)',
-              color: '#fff',
-              boxShadow: '0 0 28px rgba(79,126,255,0.45)',
+              background: 'linear-gradient(135deg, #1B2458, #2D3A8C)',
+              color: '#ffffff',
+              boxShadow: '0 0 20px rgba(27,36,88,0.2)',
               transition: 'all 0.2s ease',
             }}>{tx.cta1}</a>
             <a href={`/${locale}/news`} style={{
@@ -164,9 +164,9 @@ export default function HomePage() {
               fontWeight: 700,
               fontSize: 14.5,
               textDecoration: 'none',
-              border: '1px solid rgba(79,126,255,0.4)',
-              color: '#A78BFA',
-              background: 'rgba(79,126,255,0.07)',
+              border: '1px solid rgba(27,36,88,0.2)',
+              color: '#2D3A8C',
+              background: 'rgba(27,36,88,0.04)',
               transition: 'all 0.2s ease',
             }}>{tx.cta2}</a>
           </div>
@@ -175,27 +175,27 @@ export default function HomePage() {
         {/* bottom fade into next section */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: 120, zIndex: 2,
-          background: 'linear-gradient(to bottom, transparent, #06080F)',
+          background: 'linear-gradient(to bottom, transparent, #FAFAF7)',
         }} />
 
         {/* scroll hint */}
         <div style={{
           position: 'absolute', bottom: 32, left: '50%', transform: 'translateX(-50%)',
-          zIndex: 3, color: '#6B7A9F', fontSize: 12, letterSpacing: '0.15em',
+          zIndex: 3, color: '#5A6490', fontSize: 12, letterSpacing: '0.15em',
           animation: 'bounce 2s infinite',
         }}>↓</div>
       </section>
 
 
       {/* ══ FLAGS STRIP ══════════════════════════════════ */}
-      <section style={{ padding: '48px 0', overflow: 'hidden', position: 'relative', borderTop: '1px solid rgba(79,126,255,0.08)', borderBottom: '1px solid rgba(79,126,255,0.08)' }}>
+      <section style={{ padding: '48px 0', overflow: 'hidden', position: 'relative', borderTop: '1px solid rgba(27,36,88,0.08)', borderBottom: '1px solid rgba(27,36,88,0.08)' }}>
 
         {/* left + right fade edges */}
-        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 120, zIndex: 2, background: 'linear-gradient(to right, #06080F, transparent)' }} />
-        <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 120, zIndex: 2, background: 'linear-gradient(to left, #06080F, transparent)' }} />
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 120, zIndex: 2, background: 'linear-gradient(to right, #FAFAF7, transparent)' }} />
+        <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 120, zIndex: 2, background: 'linear-gradient(to left, #FAFAF7, transparent)' }} />
 
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+          <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
             {isRtl ? '— الدول الأعضاء —' : '— Member Countries —'}
           </span>
         </div>
@@ -239,8 +239,8 @@ export default function HomePage() {
                 <div style={{
                   width: 80, height: 54,
                   borderRadius: 10,
-                  border: '1px solid rgba(79,126,255,0.18)',
-                  boxShadow: '0 0 16px rgba(79,126,255,0.15)',
+                  border: '1px solid rgba(27,36,88,0.12)',
+                  boxShadow: '0 0 16px rgba(27,36,88,0.15)',
                   transition: 'all 0.25s ease',
                   overflow: 'hidden',
                 }}>
@@ -250,7 +250,7 @@ export default function HomePage() {
                     style={{ width: 80, height: 54, objectFit: 'cover' }}
                   />
                 </div>
-                <span style={{ fontSize: 11, color: '#6B7A9F', whiteSpace: 'nowrap', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                <span style={{ fontSize: 11, color: '#5A6490', whiteSpace: 'nowrap', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                   {isRtl ? c.ar : c.en}
                 </span>
               </div>
@@ -261,13 +261,13 @@ export default function HomePage() {
 
 
       {/* ══ OPENING SPEECH ══════════════════════════════ */}
-      <section id="opening-speech" style={{ padding: '100px 0', borderTop: '1px solid rgba(79,126,255,0.08)' }}>
+      <section id="opening-speech" style={{ padding: '100px 0', borderTop: '1px solid rgba(27,36,88,0.08)' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
               {isRtl ? '— كلمة الافتتاح —' : '— Opening Speech —'}
             </span>
-            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
+            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {isRtl ? 'كلمة المدير التنفيذي' : "Executive Director's Message"}
             </h2>
           </div>
@@ -275,17 +275,17 @@ export default function HomePage() {
           <div style={{ display: 'flex', gap: 48, alignItems: 'flex-start', flexWrap: 'wrap' }}>
             {/* Dr photo */}
             <div style={{ flexShrink: 0, textAlign: 'center' }}>
-              <div style={{ width: 130, height: 130, borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(79,126,255,0.3)', boxShadow: '0 0 32px rgba(79,126,255,0.25)', margin: '0 auto 12px' }}>
+              <div style={{ width: 130, height: 130, borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(27,36,88,0.3)', boxShadow: '0 4px 20px rgba(27,36,88,0.15)', margin: '0 auto 12px' }}>
                 <img src="/awni-Kh.jpg" alt="Dr. Awni Al-Khasawneh" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#EEF0F8' }}>{isRtl ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammad Al-Khasawneh'}</div>
-              <div style={{ fontSize: 11, color: '#6B7A9F', marginTop: 4, lineHeight: 1.5, maxWidth: 140 }}>{isRtl ? 'المدير التنفيذي، Arab-ROAD و Arab-LOAD' : 'Executive Director, AW-ROAD & Arab-LOAD'}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#1B2458' }}>{isRtl ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammad Al-Khasawneh'}</div>
+              <div style={{ fontSize: 11, color: '#5A6490', marginTop: 4, lineHeight: 1.5, maxWidth: 140 }}>{isRtl ? 'المدير التنفيذي، Arab-ROAD و Arab-LOAD' : 'Executive Director, AW-ROAD & Arab-LOAD'}</div>
             </div>
 
             {/* Speech text */}
             <div style={{ flex: 1, minWidth: 280 }}>
-              <div style={{ background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-                <div style={{ fontSize: 14, lineHeight: 2, color: '#9CA3AF', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+              <div style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
+                <div style={{ fontSize: 14, lineHeight: 2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
                   {isRtl ? (
                     <>
                       <p style={{ marginBottom: 16 }}>بسم الله الرحمن الرحيم.</p>
@@ -319,13 +319,13 @@ export default function HomePage() {
       </section>
 
       {/* ══ OPENING CEREMONY ═════════════════════════════ */}
-      <section id="opening-ceremony" style={{ padding: '100px 0', borderTop: '1px solid rgba(79,126,255,0.08)' }}>
+      <section id="opening-ceremony" style={{ padding: '100px 0', borderTop: '1px solid rgba(27,36,88,0.08)' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
               {isRtl ? '— حفل الافتتاح —' : '— Opening Ceremony —'}
             </span>
-            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {isRtl ? 'افتتاح المكتب الإقليمي' : 'Opening of the Regional Office'}
             </h2>
           </div>
@@ -333,15 +333,15 @@ export default function HomePage() {
           {/* ceremony images */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 40 }}>
             {['/IAU-pic.png', '/IAU2-img.png'].map((src, i) => (
-              <div key={i} style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(79,126,255,0.15)', boxShadow: '0 0 24px rgba(79,126,255,0.1)' }}>
+              <div key={i} style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(27,36,88,0.12)', boxShadow: '0 2px 16px rgba(27,36,88,0.08)' }}>
                 <img src={src} alt={`Opening Ceremony ${i + 1}`} style={{ width: '100%', height: 220, objectFit: 'cover' }} />
               </div>
             ))}
           </div>
 
           {/* ceremony text */}
-          <div style={{ background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-            <div style={{ fontSize: 14.5, lineHeight: 2.2, color: '#9CA3AF', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+          <div style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
+            <div style={{ fontSize: 14.5, lineHeight: 2.2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
               {isRtl ? (
                 <>
                   <p style={{ marginBottom: 16 }}>انضم المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) رسمياً إلى شبكة مكاتب الفلك من أجل التنمية التابع للاتحاد الفلكي الدولي IAU-Office of Astronomy for Development (OAD)، حيث تم افتتاح المكتب في عمّان، الأردن، في الثاني من كانون أول/ ديسمبر 2015.</p>
@@ -363,16 +363,16 @@ export default function HomePage() {
       </section>
 
       {/* ══ AW-ROAD ROLE ════════════════════════════════ */}
-      <section id="awroad-role" style={{ padding: '100px 0', borderTop: '1px solid rgba(79,126,255,0.08)' }}>
+      <section id="awroad-role" style={{ padding: '100px 0', borderTop: '1px solid rgba(27,36,88,0.08)' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A' }}>
               {isRtl ? '— دور المكتب —' : '— Our Role —'}
             </span>
-            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {isRtl ? 'دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية' : 'Role of the Arab Regional Office of Astronomy for Development'}
             </h2>
-            <p style={{ marginTop: 16, fontSize: 14.5, color: '#6B7A9F', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
+            <p style={{ marginTop: 16, fontSize: 14.5, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
               {isRtl
                 ? 'يشبه دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) إلى حد كبير دور OAD، لذا فإن دور المكتب في الأساس هو التنسيق الاستراتيجي.'
                 : 'The role of the Arab Regional Office of Astronomy for Development (Arab-ROAD) closely mirrors that of the OAD — fundamentally focused on strategic coordination.'}
@@ -411,8 +411,8 @@ export default function HomePage() {
               },
             ].map((item, i) => (
               <div key={i} style={{
-                background: 'rgba(13,17,32,0.6)',
-                border: '1px solid rgba(79,126,255,0.12)',
+                background: 'rgba(255,255,255,0.7)',
+                border: '1px solid rgba(27,36,88,0.1)',
                 borderRadius: 16,
                 padding: '28px 28px',
                 backdropFilter: 'blur(12px)',
@@ -420,19 +420,19 @@ export default function HomePage() {
                 textAlign: isRtl ? 'right' : 'left',
               }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(79,126,255,0.35)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(79,126,255,0.12)';
+                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(27,36,88,0.35)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(27,36,88,0.12)';
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(79,126,255,0.12)';
+                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(27,36,88,0.12)';
                   (e.currentTarget as HTMLElement).style.boxShadow = 'none';
                 }}
               >
                 <div style={{ fontSize: 28, marginBottom: 14 }}>{item.icon}</div>
-                <h3 style={{ fontSize: 15, fontWeight: 700, color: '#A78BFA', marginBottom: 10, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.6 }}>
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: '#2D3A8C', marginBottom: 10, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.6 }}>
                   {isRtl ? item.title_ar : item.title_en}
                 </h3>
-                <p style={{ fontSize: 13.5, color: '#6B7A9F', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                <p style={{ fontSize: 13.5, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                   {isRtl ? item.body_ar : item.body_en}
                 </p>
               </div>

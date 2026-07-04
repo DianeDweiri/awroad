@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
@@ -28,6 +28,7 @@ const t = {
 export default function RoadsNetworkPage() {
   const { locale } = useParams<{ locale: 'en' | 'ar' }>();
   const isRtl = locale === 'ar';
+  const router = useRouter();
   const tx = t[locale] ?? t.en;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -51,7 +52,7 @@ export default function RoadsNetworkPage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -63,52 +64,46 @@ export default function RoadsNetworkPage() {
   }, []);
 
   return (
-    <main style={{ position: 'relative', minHeight: '100vh', background: '#070A14', overflow: 'hidden' }}>
+    <main style={{ position: 'relative', minHeight: '100vh', background: '#FAFAF7', overflow: 'hidden' }}>
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
       <section style={{ position: 'relative', zIndex: 1, padding: '160px 0 100px' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.eyebrow}
             </span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.title}
             </h1>
           </div>
 
-          <div style={{ background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 16, overflow: 'hidden', backdropFilter: 'blur(12px)', boxShadow: '0 0 40px rgba(79,126,255,0.08)' }}>
+          <div style={{ background: 'rgba(255,255,255,0.75)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, overflow: 'hidden', backdropFilter: 'blur(12px)', boxShadow: '0 0 40px rgba(27,36,88,0.08)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid rgba(79,126,255,0.15)' }}>
-                  <th style={{ textAlign: isRtl ? 'right' : 'left', padding: '16px 24px', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A78BFA' }}>{tx.th1}</th>
-                  <th style={{ textAlign: isRtl ? 'right' : 'left', padding: '16px 24px', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A78BFA' }}>{tx.th2}</th>
+                <tr style={{ borderBottom: '1px solid rgba(27,36,88,0.15)' }}>
+                  <th style={{ textAlign: isRtl ? 'right' : 'left', padding: '16px 24px', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#2D3A8C' }}>{tx.th1}</th>
+                  <th style={{ textAlign: isRtl ? 'right' : 'left', padding: '16px 24px', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#2D3A8C' }}>{tx.th2}</th>
                 </tr>
               </thead>
               <tbody>
-                {offices.map((o, i) => {
-                  const row = (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom: i < offices.length - 1 ? '1px solid rgba(79,126,255,0.06)' : 'none',
-                        cursor: o.href ? 'pointer' : 'default',
-                        transition: 'background 0.2s ease',
-                      }}
-                      onMouseEnter={(e) => { if (o.href) (e.currentTarget as HTMLElement).style.background = 'rgba(79,126,255,0.06)'; }}
-                      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
-                    >
-                      <td style={{ padding: '16px 24px', fontSize: 14, color: o.href ? '#A78BFA' : '#EEF0F8', fontWeight: o.href ? 700 : 400 }}>
-                        {isRtl ? o.ar : o.en}{o.href && (isRtl ? ' ←' : ' →')}
-                      </td>
-                      <td style={{ padding: '16px 24px', fontSize: 14, color: '#9CA3AF' }}>{isRtl ? o.country_ar : o.country_en}</td>
-                    </tr>
-                  );
-                  return o.href ? (
-                    <Link key={i} href={`/${locale}${o.href}`} style={{ display: 'contents', textDecoration: 'none' }} legacyBehavior={false}>
-                      {row}
-                    </Link>
-                  ) : row;
-                })}
+                {offices.map((o, i) => (
+                  <tr
+                    key={i}
+                    onClick={() => { if (o.href) { o.href.startsWith('http') ? window.open(o.href, '_blank') : router.push(`/${locale}${o.href}`); }}}
+                    style={{
+                      borderBottom: i < offices.length - 1 ? '1px solid rgba(27,36,88,0.06)' : 'none',
+                      cursor: o.href ? 'pointer' : 'default',
+                      transition: 'background 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => { if (o.href) (e.currentTarget as HTMLElement).style.background = 'rgba(27,36,88,0.06)'; }}
+                    onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+                  >
+                    <td style={{ padding: '16px 24px', fontSize: 14, color: o.href ? '#2D3A8C' : '#1B2458', fontWeight: o.href ? 700 : 400 }}>
+                      {isRtl ? o.ar : o.en}{o.href && (isRtl ? ' ←' : ' →')}
+                    </td>
+                    <td style={{ padding: '16px 24px', fontSize: 14, color: '#5A6490' }}>{isRtl ? o.country_ar : o.country_en}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -118,28 +113,28 @@ export default function RoadsNetworkPage() {
             
               href="https://awroad.com/wp-content/uploads/2021/03/strategicplan-2020-2030-1.pdf"
               target="_blank" rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 22px', background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 12, textDecoration: 'none', backdropFilter: 'blur(12px)', transition: 'border-color 0.2s' }}
-              onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(167,139,250,0.35)')}
-              onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(79,126,255,0.1)')}
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 22px', background: 'rgba(255,255,255,0.75)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 12, textDecoration: 'none', backdropFilter: 'blur(12px)', transition: 'border-color 0.2s' }}
+              onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(45,58,140,0.35)')}
+              onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(27,36,88,0.1)')}
             >
               <span style={{ fontSize: 20 }}>📄</span>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#EEF0F8', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{isRtl ? 'الخطة الاستراتيجية 2020-2030' : 'IAU Strategic Plan 2020–2030'}</div>
-                <div style={{ fontSize: 12, color: '#6B7A9F', marginTop: 2 }}>PDF</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{isRtl ? 'الخطة الاستراتيجية 2020-2030' : 'IAU Strategic Plan 2020–2030'}</div>
+                <div style={{ fontSize: 12, color: '#5A6490', marginTop: 2 }}>PDF</div>
               </div>
             </a>
             
             <a
               href="https://astro4dev.org/"
               target="_blank" rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 22px', background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 12, textDecoration: 'none', backdropFilter: 'blur(12px)', transition: 'border-color 0.2s' }}
-              onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(167,139,250,0.35)')}
-              onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(79,126,255,0.1)')}
+              style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 22px', background: 'rgba(255,255,255,0.75)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 12, textDecoration: 'none', backdropFilter: 'blur(12px)', transition: 'border-color 0.2s' }}
+              onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(45,58,140,0.35)')}
+              onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(27,36,88,0.1)')}
             >
               <span style={{ fontSize: 20 }}>🌐</span>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#EEF0F8', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{isRtl ? 'موقع مكتب الفلك من أجل التنمية' : 'IAU Office of Astronomy for Development'}</div>
-                <div style={{ fontSize: 12, color: '#6B7A9F', marginTop: 2 }}>astro4dev.org</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{isRtl ? 'موقع مكتب الفلك من أجل التنمية' : 'IAU Office of Astronomy for Development'}</div>
+                <div style={{ fontSize: 12, color: '#5A6490', marginTop: 2 }}>astro4dev.org</div>
               </div>
             </a>
           </div>

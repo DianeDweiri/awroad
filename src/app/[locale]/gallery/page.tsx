@@ -65,7 +65,7 @@ export default function GalleryPage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -85,7 +85,7 @@ export default function GalleryPage() {
   const filtered = active === 'all' ? items : items.filter(i => i.category === active);
 
   return (
-    <main style={{ position: 'relative', minHeight: '100vh', background: '#070A14', overflow: 'hidden' }}>
+    <main style={{ position: 'relative', minHeight: '100vh', background: '#FAFAF7', overflow: 'hidden' }}>
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
 
       {/* Lightbox */}
@@ -94,7 +94,7 @@ export default function GalleryPage() {
           onClick={() => setLightbox(null)}
           style={{
             position: 'fixed', inset: 0, zIndex: 1000,
-            background: 'rgba(0,0,0,0.92)',
+            background: 'rgba(250,250,247,0.95)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             padding: 24, cursor: 'zoom-out',
           }}
@@ -106,13 +106,13 @@ export default function GalleryPage() {
               style={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', borderRadius: 12, display: 'block' }}
             />
             {(lightbox.caption_en || lightbox.caption_ar) && (
-              <p style={{ marginTop: 14, color: '#9CA3AF', fontSize: 13.5, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+              <p style={{ marginTop: 14, color: '#5A6490', fontSize: 13.5, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                 {isRtl ? lightbox.caption_ar : lightbox.caption_en}
               </p>
             )}
             <button
               onClick={() => setLightbox(null)}
-              style={{ marginTop: 16, background: 'none', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '8px 24px', borderRadius: 8, cursor: 'pointer', fontSize: 13 }}
+              style={{ marginTop: 16, background: 'none', border: '1px solid rgba(255,255,255,0.2)', color: '#1B2458', padding: '8px 24px', borderRadius: 8, cursor: 'pointer', fontSize: 13 }}
             >
               {isRtl ? 'إغلاق' : 'Close'}
             </button>
@@ -123,10 +123,10 @@ export default function GalleryPage() {
       <section style={{ position: 'relative', zIndex: 1, padding: '160px 0 100px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.eyebrow}
             </span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.title}
             </h1>
           </div>
@@ -144,9 +144,9 @@ export default function GalleryPage() {
                   fontWeight: 600,
                   cursor: 'pointer',
                   fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif',
-                  border: active === cat.key ? '1px solid #A78BFA' : '1px solid rgba(79,126,255,0.2)',
-                  background: active === cat.key ? 'rgba(167,139,250,0.15)' : 'rgba(13,17,32,0.6)',
-                  color: active === cat.key ? '#A78BFA' : '#6B7A9F',
+                  border: active === cat.key ? '1px solid #2D3A8C' : '1px solid rgba(27,36,88,0.2)',
+                  background: active === cat.key ? 'rgba(45,58,140,0.15)' : 'rgba(255,255,255,0.75)',
+                  color: active === cat.key ? '#2D3A8C' : '#5A6490',
                   transition: 'all 0.2s ease',
                 }}
               >
@@ -156,11 +156,11 @@ export default function GalleryPage() {
           </div>
 
           {loading && (
-            <div style={{ textAlign: 'center', color: '#6B7A9F', padding: '60px 0' }}>···</div>
+            <div style={{ textAlign: 'center', color: '#5A6490', padding: '60px 0' }}>···</div>
           )}
 
           {!loading && filtered.length === 0 && (
-            <div style={{ textAlign: 'center', color: '#6B7A9F', fontSize: 14, padding: '60px 0', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <div style={{ textAlign: 'center', color: '#5A6490', fontSize: 14, padding: '60px 0', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.empty}
             </div>
           )}
@@ -177,12 +177,12 @@ export default function GalleryPage() {
                   borderRadius: 12,
                   overflow: 'hidden',
                   cursor: 'zoom-in',
-                  border: '1px solid rgba(79,126,255,0.1)',
+                  border: '1px solid rgba(27,36,88,0.1)',
                   transition: 'transform 0.25s ease, box-shadow 0.25s ease',
                 }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 32px rgba(79,126,255,0.2)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 32px rgba(27,36,88,0.2)';
                 }}
                 onMouseLeave={e => {
                   (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
@@ -195,7 +195,7 @@ export default function GalleryPage() {
                   style={{ width: '100%', display: 'block', objectFit: 'cover' }}
                 />
                 {(item.caption_en || item.caption_ar) && (
-                  <div style={{ padding: '10px 14px', background: 'rgba(13,17,32,0.8)', fontSize: 12.5, color: '#9CA3AF', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+                  <div style={{ padding: '10px 14px', background: 'rgba(255,255,255,0.88)', fontSize: 12.5, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
                     {isRtl ? item.caption_ar : item.caption_en}
                   </div>
                 )}

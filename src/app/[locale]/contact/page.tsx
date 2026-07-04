@@ -45,7 +45,7 @@ export default function ContactPage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -57,15 +57,15 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <main style={{ position: 'relative', minHeight: '100vh', background: '#070A14', overflow: 'hidden' }}>
+    <main style={{ position: 'relative', minHeight: '100vh', background: '#FAFAF7', overflow: 'hidden' }}>
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
       <section style={{ position: 'relative', zIndex: 1, padding: '160px 0 100px' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 56, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.eyebrow}
             </span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.title}
             </h1>
           </div>
@@ -89,23 +89,23 @@ export default function ContactPage() {
                   alignItems: 'center',
                   gap: 16,
                   textDecoration: 'none',
-                  background: 'rgba(13,17,32,0.6)',
-                  border: '1px solid rgba(79,126,255,0.1)',
+                  background: 'rgba(255,255,255,0.75)',
+                  border: '1px solid rgba(27,36,88,0.1)',
                   borderRadius: 16,
                   padding: '20px 22px',
                   backdropFilter: 'blur(12px)',
-                  boxShadow: '0 0 30px rgba(79,126,255,0.06)',
+                  boxShadow: '0 0 30px rgba(27,36,88,0.06)',
                   transition: 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 10px 32px rgba(79,126,255,0.2)';
-                  e.currentTarget.style.borderColor = 'rgba(167,139,250,0.4)';
+                  e.currentTarget.style.boxShadow = '0 10px 32px rgba(27,36,88,0.2)';
+                  e.currentTarget.style.borderColor = 'rgba(45,58,140,0.4)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 0 30px rgba(79,126,255,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(79,126,255,0.1)';
+                  e.currentTarget.style.boxShadow = '0 0 30px rgba(27,36,88,0.06)';
+                  e.currentTarget.style.borderColor = 'rgba(27,36,88,0.1)';
                 }}
               >
                 <div
@@ -114,20 +114,20 @@ export default function ContactPage() {
                     width: 44,
                     height: 44,
                     borderRadius: 12,
-                    background: 'linear-gradient(135deg, rgba(79,126,255,0.18), rgba(167,139,250,0.18))',
+                    background: 'linear-gradient(135deg, rgba(27,36,88,0.18), rgba(45,58,140,0.18))',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 0 16px rgba(167,139,250,0.2)',
+                    boxShadow: '0 0 16px rgba(45,58,140,0.2)',
                   }}
                 >
-                  <Icon size={20} color="#A78BFA" />
+                  <Icon size={20} color="#2D3A8C" />
                 </div>
                 <div style={{ textAlign: isRtl ? 'right' : 'left' }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#EEF0F8', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                     {isRtl ? label_ar : label_en}
                   </div>
-                  <div style={{ fontSize: 12.5, color: '#6B7A9F', marginTop: 2, direction: 'ltr', fontFamily: 'Inter, sans-serif' }}>
+                  <div style={{ fontSize: 12.5, color: '#5A6490', marginTop: 2, direction: 'ltr', fontFamily: 'Inter, sans-serif' }}>
                     {sub}
                   </div>
                 </div>

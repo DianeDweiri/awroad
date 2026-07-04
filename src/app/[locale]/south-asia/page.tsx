@@ -108,7 +108,7 @@ export default function SouthAsiaPage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -120,30 +120,30 @@ export default function SouthAsiaPage() {
   }, []);
 
   return (
-    <main style={{ position: 'relative', minHeight: '100vh', background: '#070A14', overflow: 'hidden' }}>
+    <main style={{ position: 'relative', minHeight: '100vh', background: '#FAFAF7', overflow: 'hidden' }}>
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
       <section style={{ position: 'relative', zIndex: 1, padding: '160px 0 100px' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 40, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.eyebrow}
             </span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(26px, 4.2vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(26px, 4.2vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.title}
             </h1>
           </div>
 
-          <div style={{ borderRadius: 18, overflow: 'hidden', marginBottom: 36, border: '1px solid rgba(79,126,255,0.15)', boxShadow: '0 0 40px rgba(79,126,255,0.1)' }}>
+          <div style={{ borderRadius: 18, overflow: 'hidden', marginBottom: 36, border: '1px solid rgba(27,36,88,0.15)', boxShadow: '0 0 40px rgba(27,36,88,0.1)' }}>
             <img src="/south_Asia.webp" alt={tx.title} style={{ width: '100%', display: 'block', objectFit: 'cover', maxHeight: 360 }} />
           </div>
 
-          <div style={{ background: 'rgba(13,17,32,0.6)', border: '1px solid rgba(79,126,255,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-            <div style={{ fontSize: 14, lineHeight: 2, color: '#9CA3AF', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+          <div style={{ background: 'rgba(255,255,255,0.75)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
+            <div style={{ fontSize: 14, lineHeight: 2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
               {tx.p.map((para, i) => (
                 <p key={i} style={{ marginBottom: 16 }}>{para}</p>
               ))}
 
-              <p style={{ marginBottom: 12, fontWeight: 700, color: '#EEF0F8' }}>{tx.listTitle}</p>
+              <p style={{ marginBottom: 12, fontWeight: 700, color: '#1B2458' }}>{tx.listTitle}</p>
               <ul style={{ marginBottom: 16, paddingInlineStart: 22 }}>
                 {tx.list.map((item, i) => (
                   <li key={i} style={{ marginBottom: 10 }}>{item}</li>
@@ -154,19 +154,19 @@ export default function SouthAsiaPage() {
                 <p key={i} style={{ marginBottom: 16 }}>{para}</p>
               ))}
 
-              <p style={{ marginTop: 28, marginBottom: 12, fontWeight: 700, color: '#A78BFA', fontSize: 15 }}>{tx.moreInfo}</p>
+              <p style={{ marginTop: 28, marginBottom: 12, fontWeight: 700, color: '#2D3A8C', fontSize: 15 }}>{tx.moreInfo}</p>
               {tx.info.map((para, i) => (
                 <p key={i} style={{ marginBottom: 16 }}>{para}</p>
               ))}
 
-              <p style={{ marginTop: 28, marginBottom: 14, fontWeight: 700, color: '#A78BFA', fontSize: 15 }}>{tx.contactsTitle}</p>
+              <p style={{ marginTop: 28, marginBottom: 14, fontWeight: 700, color: '#2D3A8C', fontSize: 15 }}>{tx.contactsTitle}</p>
               <div style={{ display: 'grid', gap: 14 }}>
                 {tx.contacts.map((c, i) => (
-                  <div key={i} style={{ padding: '12px 16px', background: 'rgba(79,126,255,0.04)', borderRadius: 10, border: '1px solid rgba(79,126,255,0.08)' }}>
-                    <div style={{ fontWeight: 700, color: '#EEF0F8', fontSize: 13.5 }}>{c.name}</div>
-                    <div style={{ fontSize: 12.5, color: '#9CA3AF', marginTop: 3 }}>{c.role}</div>
-                    {c.loc && <div style={{ fontSize: 12, color: '#6B7A9F', marginTop: 2 }}>{c.loc}</div>}
-                    <div style={{ fontSize: 12, color: '#A78BFA', marginTop: 4, direction: 'ltr', textAlign: isRtl ? 'right' : 'left' }}>{c.email}</div>
+                  <div key={i} style={{ padding: '12px 16px', background: 'rgba(27,36,88,0.04)', borderRadius: 10, border: '1px solid rgba(27,36,88,0.08)' }}>
+                    <div style={{ fontWeight: 700, color: '#1B2458', fontSize: 13.5 }}>{c.name}</div>
+                    <div style={{ fontSize: 12.5, color: '#5A6490', marginTop: 3 }}>{c.role}</div>
+                    {c.loc && <div style={{ fontSize: 12, color: '#5A6490', marginTop: 2 }}>{c.loc}</div>}
+                    <div style={{ fontSize: 12, color: '#2D3A8C', marginTop: 4, direction: 'ltr', textAlign: isRtl ? 'right' : 'left' }}>{c.email}</div>
                   </div>
                 ))}
               </div>

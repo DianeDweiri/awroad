@@ -81,7 +81,7 @@ export default function NewslettersPage() {
         if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,200,255,${s.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(27,36,88,${s.alpha.toFixed(2)})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
@@ -93,18 +93,18 @@ export default function NewslettersPage() {
   }, []);
 
   return (
-    <main style={{ position: 'relative', minHeight: '100vh', background: '#070A14', overflow: 'hidden' }}>
+    <main style={{ position: 'relative', minHeight: '100vh', background: '#FAFAF7', overflow: 'hidden' }}>
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
       <section style={{ position: 'relative', zIndex: 1, padding: '160px 0 100px' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 48, textAlign: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C8A84B', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.eyebrow}
             </span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #A78BFA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(28px, 4.5vw, 44px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.title}
             </h1>
-            <p style={{ marginTop: 14, fontSize: 13.5, color: '#6B7A9F', maxWidth: 600, margin: '14px auto 0', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.8 }}>
+            <p style={{ marginTop: 14, fontSize: 13.5, color: '#5A6490', maxWidth: 600, margin: '14px auto 0', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.8 }}>
               {tx.desc}
             </p>
           </div>
@@ -117,17 +117,17 @@ export default function NewslettersPage() {
             rel="noopener noreferrer"
             style={{
               display: 'flex', alignItems: 'center', gap: 16,
-              background: 'linear-gradient(135deg, rgba(79,126,255,0.12), rgba(167,139,250,0.12))',
-              border: '1px solid rgba(167,139,250,0.3)',
+              background: 'linear-gradient(135deg, rgba(27,36,88,0.12), rgba(45,58,140,0.12))',
+              border: '1px solid rgba(45,58,140,0.3)',
               borderRadius: 14, padding: '18px 24px', marginBottom: 32,
               textDecoration: 'none',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease',
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(167,139,250,0.2)'; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(45,58,140,0.2)'; }}
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
           >
-            <FileText size={22} color="#A78BFA" />
-            <span style={{ fontSize: 14, fontWeight: 700, color: '#A78BFA', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+            <FileText size={22} color="#2D3A8C" />
+            <span style={{ fontSize: 14, fontWeight: 700, color: '#2D3A8C', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {tx.annual}
             </span>
           </a>
@@ -143,28 +143,28 @@ export default function NewslettersPage() {
                 rel="noopener noreferrer"
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                  background: 'rgba(13,17,32,0.6)',
-                  border: '1px solid rgba(79,126,255,0.1)',
+                  background: 'rgba(255,255,255,0.75)',
+                  border: '1px solid rgba(27,36,88,0.1)',
                   borderRadius: 12, padding: '14px 20px',
                   textDecoration: 'none',
                   backdropFilter: 'blur(12px)',
                   transition: 'border-color 0.2s ease, background 0.2s ease',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(167,139,250,0.35)'; e.currentTarget.style.background = 'rgba(79,126,255,0.06)'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(79,126,255,0.1)'; e.currentTarget.style.background = 'rgba(13,17,32,0.6)'; }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(45,58,140,0.35)'; e.currentTarget.style.background = 'rgba(27,36,88,0.06)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(27,36,88,0.1)'; e.currentTarget.style.background = 'rgba(255,255,255,0.75)'; }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <FileText size={16} color="#6B7A9F" />
+                  <FileText size={16} color="#5A6490" />
                   <div>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: '#EEF0F8', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                       {tx.issue} #{n.num}
                     </div>
-                    <div style={{ fontSize: 12, color: '#6B7A9F', marginTop: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                    <div style={{ fontSize: 12, color: '#5A6490', marginTop: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                       {isRtl ? n.period_ar : n.period_en}
                     </div>
                   </div>
                 </div>
-                <span style={{ fontSize: 12, color: '#A78BFA', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}>
+                <span style={{ fontSize: 12, color: '#2D3A8C', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}>
                   {tx.open} →
                 </span>
               </a>
