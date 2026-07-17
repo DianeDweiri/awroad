@@ -29,7 +29,7 @@ export default function EastAsiaPage() {
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 28px' }} dir={isRtl ? 'rtl' : 'ltr'}>
           <div style={{ marginBottom: 40, textAlign: 'center' }}>
             <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{tx.eyebrow}</span>
-            <h1 style={{ marginTop: 14, fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{tx.title}</h1>
+            <h1 style={{ marginTop: 14, fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 800, background: 'linear-gradient(135deg, #1B2458 0%, #2D3A8C 60%, #B8943A 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{tx.title}</h1>
             <div style={{ marginTop: 10, fontSize: 13, color: '#B8943A', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>{tx.country}</div>
           </div>
           <div style={{ borderRadius: 18, overflow: 'hidden', marginBottom: 36, border: '1px solid rgba(27,36,88,0.15)' }}>

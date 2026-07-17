@@ -151,7 +151,7 @@ export default function HomePage() {
               padding: '13px 32px',
               borderRadius: 10,
               fontWeight: 700,
-              fontSize: 14.5,
+              fontSize: 16.5,
               textDecoration: 'none',
               background: 'linear-gradient(135deg, #1B2458, #2D3A8C)',
               color: '#ffffff',
@@ -162,7 +162,7 @@ export default function HomePage() {
               padding: '13px 32px',
               borderRadius: 10,
               fontWeight: 700,
-              fontSize: 14.5,
+              fontSize: 16.5,
               textDecoration: 'none',
               border: '1px solid rgba(27,36,88,0.2)',
               color: '#2D3A8C',
@@ -279,16 +279,16 @@ export default function HomePage() {
                 <img src="/awni-Kh.jpg" alt="Dr. Awni Al-Khasawneh" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ fontSize: 13, fontWeight: 700, color: '#1B2458' }}>{isRtl ? 'د. عوني محمد الخصاونة' : 'Dr. Awni Mohammad Al-Khasawneh'}</div>
-              <div style={{ fontSize: 11, color: '#5A6490', marginTop: 4, lineHeight: 1.5, maxWidth: 140 }}>{isRtl ? 'المدير التنفيذي، Arab-ROAD و Arab-LOAD' : 'Executive Director, AW-ROAD & Arab-LOAD'}</div>
+              <div style={{ fontSize: 11, color: '#5A6490', marginTop: 4, lineHeight: 1.5, maxWidth: 140 }}>{isRtl ? 'المدير التنفيذي، Arab-ROAD & Arab-LOAD' : 'Executive Director, AW-ROAD & Arab-LOAD'}</div>
             </div>
 
             {/* Speech text */}
             <div style={{ flex: 1, minWidth: 280 }}>
               <div style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-                <div style={{ fontSize: 14, lineHeight: 2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+                <div style={{ fontSize: 16, lineHeight: 2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
                   {isRtl ? (
                     <>
-                      <p style={{ marginBottom: 16 }}>بسم الله الرحمن الرحيم.</p>
+                      <p style={{ marginBottom: 16, fontWeight: 700, color: '#B8943A' }}>بسم الله الرحمن الرحيم.</p>
                       <p style={{ marginBottom: 16 }}>يسرنا أن نرحب بكم في الموقع الرسمي للمكتب الإقليمي للعالم العربي لعلم الفلك من أجل التنمية — Arab-ROAD، ومركز اللغة العربية المتخصص — Arab-LOAD، وكلاهما جزء من شبكة مكتب الاتحاد الفلكي الدولي لعلم الفلك من أجل التنمية — IAU-OAD.</p>
                       <p style={{ marginBottom: 16 }}>من عمّان، عاصمة المملكة الأردنية الهاشمية، بدأت رحلتنا الرسمية في 2–3 كانون الأول/ديسمبر 2015، إيذاناً بانضمام المكتب الإقليمي ومركز اللغة العربية المتخصص إلى شبكة عالمية تؤمن بأن علم الفلك ليس فقط حقلاً علمياً للمعرفة، بل أداة حضارية للتعليم والتنمية وبناء القدرات والحوار بين الشعوب.</p>
                       <p style={{ marginBottom: 16 }}>يفخر المكتب بدوره كمظلة عربية جامعة تضم 18 دولة عربية، تعمل معاً على النهوض بعلم الفلك وعلوم الفضاء، وتعزيز الثقافة العلمية، وتمكين الشباب والطلبة والباحثين وهواة الفلك، وربط المجتمع العربي بالمبادرات الدولية الرائدة في علم الفلك من أجل التنمية.</p>
@@ -300,7 +300,7 @@ export default function HomePage() {
                     </>
                   ) : (
                     <>
-                      <p style={{ marginBottom: 16 }}>In the name of Allah, the Most Gracious, the Most Merciful.</p>
+                      <p style={{ marginBottom: 16, fontWeight: 700, color: '#B8943A' }}>In the name of Allah, the Most Gracious, the Most Merciful.</p>
                       <p style={{ marginBottom: 16 }}>It is our pleasure to welcome you to the official website of the Arab Regional Office of Astronomy for Development — Arab-ROAD, and the Arabic Language Expertise Center — Arab-LOAD, both of which are part of the network of the IAU Office of Astronomy for Development — IAU-OAD.</p>
                       <p style={{ marginBottom: 16 }}>From Amman, the capital of the Hashemite Kingdom of Jordan, our official journey began on 2–3 December 2015, marking the joining of the Arab Regional Office and the Arabic Language Expertise Center to a global network that believes astronomy is not only a scientific field of knowledge, but also a civilizational tool for education, development, capacity building, and dialogue among peoples.</p>
                       <p style={{ marginBottom: 16 }}>The Office takes pride in serving as an inclusive Arab umbrella that brings together 18 Arab countries, working collectively to advance astronomy and space sciences, promote scientific culture, empower youth, students, researchers, and amateur astronomers, and connect the Arab community with leading international initiatives in astronomy for development.</p>
@@ -341,7 +341,7 @@ export default function HomePage() {
 
           {/* ceremony text */}
           <div style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(27,36,88,0.1)', borderRadius: 16, padding: '32px 36px', backdropFilter: 'blur(12px)' }}>
-            <div style={{ fontSize: 14.5, lineHeight: 2.2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
+            <div style={{ fontSize: 16.5, lineHeight: 2.2, color: '#5A6490', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', textAlign: isRtl ? 'right' : 'left' }}>
               {isRtl ? (
                 <>
                   <p style={{ marginBottom: 16 }}>انضم المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) رسمياً إلى شبكة مكاتب الفلك من أجل التنمية التابع للاتحاد الفلكي الدولي IAU-Office of Astronomy for Development (OAD)، حيث تم افتتاح المكتب في عمّان، الأردن، في الثاني من كانون أول/ ديسمبر 2015.</p>
@@ -372,7 +372,7 @@ export default function HomePage() {
             <h2 style={{ marginTop: 14, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, color: '#1B2458', fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
               {isRtl ? 'دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية' : 'Role of the Arab Regional Office of Astronomy for Development'}
             </h2>
-            <p style={{ marginTop: 16, fontSize: 14.5, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
+            <p style={{ marginTop: 16, fontSize: 16.5, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', maxWidth: 700, margin: '16px auto 0' }}>
               {isRtl
                 ? 'يشبه دور المكتب الإقليمي لتنمية الفلك في المنطقة العربية (Arab-ROAD) إلى حد كبير دور OAD، لذا فإن دور المكتب في الأساس هو التنسيق الاستراتيجي.'
                 : 'The role of the Arab Regional Office of Astronomy for Development (Arab-ROAD) closely mirrors that of the OAD — fundamentally focused on strategic coordination.'}
@@ -432,7 +432,7 @@ export default function HomePage() {
                 <h3 style={{ fontSize: 15, fontWeight: 700, color: '#2D3A8C', marginBottom: 10, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif', lineHeight: 1.6 }}>
                   {isRtl ? item.title_ar : item.title_en}
                 </h3>
-                <p style={{ fontSize: 13.5, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
+                <p style={{ fontSize: 15, color: '#5A6490', lineHeight: 2, fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif' }}>
                   {isRtl ? item.body_ar : item.body_en}
                 </p>
               </div>

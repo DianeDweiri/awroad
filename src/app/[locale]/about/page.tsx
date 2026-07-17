@@ -99,7 +99,7 @@ export default function AboutPage() {
                 marginTop: 14,
                 fontSize: 'clamp(28px, 4.5vw, 44px)',
                 fontWeight: 800,
-                background: 'linear-gradient(135deg, #fff 0%, #2D3A8C 100%)',
+                background: 'linear-gradient(135deg, #1B2458 0%, #2D3A8C 60%, #B8943A 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 color: 'transparent',
@@ -122,7 +122,7 @@ export default function AboutPage() {
           >
             <div
               style={{
-                fontSize: 14.5,
+                fontSize: 16.5,
                 lineHeight: 2,
                 color: '#5A6490',
                 fontFamily: isRtl ? 'Cairo, sans-serif' : 'Inter, sans-serif',
